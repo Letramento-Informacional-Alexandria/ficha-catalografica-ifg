@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha Catalográfica IFG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, institutional, a tool that opens mid-use
+   IDEA: a library catalog card being typed out while you fill the form
+   PICTURE: the card itself, live, on a desk-green band beside the form
+   COLOUR and TYPE: IF green dominant, IF red accent, paper white card; Open Sans + Arimo on the card
+   LAYOUT: form column left, sticky card right; stacks below 900px with card first */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f4,#0f1712);--ink:light-dark(#14201a,#e6efe8);--mut:light-dark(#53635a,#9fb2a6);--line:light-dark(#d5dfd7,#2a3a30);--pan:light-dark(#fff,#16221b);--g:#2f9e41;--gd:light-dark(#1f6e2c,#62c374);--r:#cd191e;--desk:light-dark(#1f6e2c,#123d1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--desk);color:#fff;padding:22px max(5vw,16px) 20px}
+header h1{margin:0;font-size:clamp(26px,3.4vw,38px);line-height:1.08;text-wrap:balance}
+header p{margin:6px 0 0;max-width:70ch;color:#d9eedd;font-size:15px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:28px;padding:24px max(5vw,16px) 48px;max-width:1340px;margin:0 auto}
+form{display:grid;gap:18px}
+fieldset{border:1px solid var(--line);background:var(--pan);border-radius:10px;padding:16px 18px 18px;margin:0}
+legend{font-weight:700;font-size:17px;padding:0 6px;color:var(--gd)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:10px}
+label{display:block;font-size:14px;font-weight:600}
+label small,.hint{display:block;font-weight:400;color:var(--mut);font-size:13px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:light-dark(#fff,#0f1712);color:var(--ink);margin-top:4px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+::placeholder{color:light-dark(#8a968f,#6c7d72);opacity:1}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--g);outline-offset:1px}
+.ast{color:var(--r)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.seg label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:7px;padding:8px 12px;min-height:44px;cursor:pointer;font-weight:600}
+.seg input{width:auto;min-height:0;margin:0}
+.checks{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px}
+.checks label{display:flex;gap:8px;align-items:center;font-weight:400;min-height:36px}
+.checks input{width:18px;min-height:18px;margin:0}
+button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 16px;border-radius:7px;border:1px solid var(--line);background:var(--pan);color:var(--ink);cursor:pointer}
+button.pri{background:var(--g);border-color:var(--g);color:#fff}
+button.lnk{border:0;background:none;color:var(--gd);padding:8px 4px;text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:light-dark(#e6f3e8,#1d3324);border-radius:999px;padding:4px 6px 4px 12px;font-size:14px}
+.chip button{min-height:28px;padding:0 8px;border:0;background:none;font-size:16px}
+.au{border-top:1px dashed var(--line);padding-top:8px;margin-top:12px}
+.au:first-of-type{border:0;margin-top:0;padding-top:0}
+aside{position:sticky;top:16px;align-self:start;display:grid;gap:12px}
+.desk{background:var(--desk);border-radius:12px;padding:22px 18px 18px}
+.desk h2{margin:0 0 12px;color:#fff;font-size:17px}
+.cip{text-align:center;color:#d9eedd;font-size:13px;margin-bottom:6px}
+.card{position:relative;background:#fffef9;color:#111;font:13px/1.45 Arimo,Arial,sans-serif;aspect-ratio:125/75;min-height:fit-content;border:1px solid #111;padding:5.2% 4% 9% 13%;box-shadow:0 14px 28px rgba(0,0,0,.28),0 2px 0 rgba(255,255,255,.4) inset}
+.card p{margin:0;padding-left:1.6em}
+.card .h1{text-indent:-1.6em}
+.card .h2{text-indent:1.6em;padding-left:0}
+.card .gap{height:.9em}
+.card .cut{position:absolute;left:3%;font-weight:700}
+.card .cdu{position:absolute;right:4%;bottom:5%;font-weight:700}
+.card .ph{color:#999}
+.foot{color:#d9eedd;font-size:12.5px;text-align:center;margin-top:8px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.msg{font-size:14px;color:var(--mut);min-height:1.4em}
+.msg.err{color:var(--r)}
+.warn{font-size:13.5px;color:var(--mut);background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.warn b{color:var(--ink)}
+.sample{font-size:13px;color:var(--mut);margin:0}
+.ia{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:14px;background:light-dark(#f3f9f4,#122019)}
+.ia h3{margin:0 0 4px;font-size:16px}
+.ia .res{margin-top:10px;display:grid;gap:8px}
+.ia .big{font:700 28px/1.1 Arimo,Arial,sans-serif;color:var(--gd)}
+.ia .alt{display:flex;flex-wrap:wrap;gap:6px}
+.ia .alt button{font-weight:600;font-size:14px;min-height:36px;padding:4px 10px}
+.ia .fall{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ia a.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:7px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;background:var(--pan)}
+.cutinfo{font-size:13px;color:var(--mut);margin-top:4px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1}}
+@media(max-width:600px){.card{font-size:11px;padding-left:14%}fieldset{padding:12px}}
+@media(prefers-reduced-motion:no-preference){.card{transition:box-shadow .3s}.card.flash{box-shadow:0 0 0 4px var(--g),0 14px 28px rgba(0,0,0,.28)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Gerador de ficha catalográfica para trabalhos do IFG</h1>
+  <p>Preencha os dados do trabalho: a ficha se monta ao lado, no padrão AACR2/NBR 14724, para todos os cursos do Guia de Cursos do IFG e para os cursos EaD ofertados pelo IFG com a Universidade Aberta do Brasil.</p>
+</header>
+<main>
+<form id="f" autocomplete="off">
+  <fieldset>
+    <legend>Autoria</legend>
+    <div id="authors"></div>
+    <button type="button" class="lnk" id="addAu">+ Adicionar autor (até 3)</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>Dados do trabalho</legend>
+    <div class="row" style="grid-template-columns:minmax(0,1fr)">
+      <label >Título <b class="ast">*</b><input id="tit" required placeholder="Ex.: Mobilidade urbana e acessibilidade no transporte coletivo"></label>
+      <label>Subtítulo<input id="sub" placeholder="Ex.: um estudo de caso em Anápolis"></label>
+      <label>Resumo<small>opcional; não sai na ficha, mas ajuda a IA a classificar o assunto</small><textarea id="res" placeholder="Ex.: Analisa as condições de acessibilidade do transporte coletivo urbano, com levantamento em pontos de parada e entrevistas com usuários…"></textarea></label>
+    </div>
+    <div class="row">
+      <label >Ano <b class="ast">*</b><input id="ano" inputmode="numeric" maxlength="4" placeholder="Ex.: 2026"></label>
+      <label>Folhas pré-textuais<small>em romanos, ex.: XII</small><input id="rom" placeholder="Ex.: XII"></label>
+      <label >Nº de folhas <b class="ast">*</b><small>em arábicos</small><input id="fol" inputmode="numeric" placeholder="Ex.: 85"></label>
+    </div>
+    <div class="row">
+      <label>Ilustrações<select id="il"><option value="">Sem ilustrações</option><option value="il.">il.</option><option value="il. color.">il. color.</option></select></label>
+      <label>Formato<select id="gmd"><option value="">Não informar</option><option value="[manuscrito]">[manuscrito]</option><option value="[recurso eletrônico]">[recurso eletrônico]</option></select></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Curso</legend>
+    <div class="seg" role="radiogroup" aria-label="Modalidade">
+      <label><input type="radio" name="mod" value="P" checked> Presencial (câmpus)</label>
+      <label><input type="radio" name="mod" value="D"> A distância (polo EaD / UAB)</label>
+    </div>
+    <div class="row">
+      <label >Nível <b class="ast">*</b><select id="lv"></select></label>
+      <label id="locLab">Câmpus <b class="ast">*</b><select id="loc"></select></label>
+    </div>
+    <div class="row" style="grid-template-columns:minmax(0,1fr)">
+      <label >Curso / Programa <b class="ast">*</b><select id="cur"></select></label>
+      <label id="outLab" hidden>Nome do curso (não listado)<input id="out" placeholder="Ex.: Engenharia de Minas"></label>
+    </div>
+    <div class="checks" id="uabBox" hidden><label><input type="checkbox" id="uab" checked> Ofertado em parceria com a Universidade Aberta do Brasil (UAB)</label></div>
+    <div class="row">
+      <label >Tipo de trabalho <b class="ast">*</b><select id="tipo"></select></label>
+      <label >Cidade <b class="ast">*</b><small>preenchida pelo câmpus/polo</small><input id="cid" placeholder="Ex.: Goiânia"></label>
+    </div>
+    <div class="row" id="concRow" hidden style="grid-template-columns:minmax(0,1fr)">
+      <label>Área de concentração / linha de pesquisa<small>para dissertações e teses</small><input id="conc" placeholder="Ex.: Ensino de Ciências e Matemática"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Orientação</legend>
+    <div id="ori"></div>
+    <div class="checks"><label><input type="checkbox" id="hasCo"> Há coorientador(a)</label></div>
+    <div id="co" hidden></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Notas</legend>
+    <div class="checks">
+      <label><input type="checkbox" id="nBib" checked> Bibliografia</label>
+      <label><input type="checkbox" id="nApe"> Apêndices</label>
+      <label><input type="checkbox" id="nAne"> Anexos</label>
+      <label><input type="checkbox" id="nGlo"> Glossário</label>
+    </div>
+    <div class="row"><label>Páginas da bibliografia<small>opcional, ex.: 80-85</small><input id="bibF" placeholder="Ex.: 80-85"></label></div>
+    <span class="hint" style="margin-top:10px">Listas pré-textuais incluídas</span>
+    <div class="checks" id="lists"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Assuntos e classificação</legend>
+    <label >Palavras-chave <b class="ast">*</b><small>de 1 a 5; tecle Enter para adicionar</small></label>
+    <div style="display:flex;gap:8px;margin-top:4px"><input id="kw" style="margin:0" placeholder="Ex.: Mobilidade urbana"><button type="button" id="kwAdd">Adicionar</button></div>
+    <div class="chips" id="chips"></div>
+    <div class="ia" id="iaBox">
+      <h3>Classificação CDD pelo assunto</h3>
+      <span class="hint">A CDD é atribuída pelo assunto do trabalho: a IA lê título, subtítulo, resumo e palavras-chave (e o curso, como contexto) e sugere o número (23ª ed.).</span>
+      <div class="fall"><button type="button" class="pri" id="iaBtn">Sugerir CDD com IA</button><button type="button" id="iaStop" hidden>Parar</button></div>
+      <div class="res" id="iaRes" aria-live="polite"></div>
+    </div>
+    <div class="row">
+      <label>CDD<small>preenchida pela IA ou digitada</small><input id="cdu" placeholder="ex.: 624.1"></label>
+    </div>
+    <div class="row">
+      <label>Código Cutter<small>calculado pela tabela Cutter-Sanborn</small><input id="cut" placeholder="Ex.: S586m"></label>
+    </div>
+    <div class="checks"><label><input type="checkbox" id="cutAuto" checked> Calcular Cutter automaticamente</label></div>
+    <div class="cutinfo" id="cutInfo">Carregando a tabela Cutter-Sanborn…</div>
+  </fieldset>
+</form>
+
+<aside>
+  <div class="desk">
+    <h2>Pré-visualização</h2>
+    <div class="cip">Dados Internacionais de Catalogação na Publicação (CIP)</div>
+    <div class="card" id="card" aria-live="polite"></div>
+    <div class="foot">Ficha catalográfica elaborada automaticamente com os dados fornecidos pelo(a) autor(a).</div>
+  </div>
+  <div class="acts">
+    <button type="button" class="pri" id="pdf">Baixar PDF (A4)</button>
+    <button type="button" class="pri" id="docx">Baixar Word (.docx)</button>
+    <button type="button" id="copy">Copiar texto</button>
+    <button type="button" id="clear">Limpar formulário</button>
+  </div>
+  <div class="msg" id="msg"></div>
+  <div class="warn"><b>Onde vai a ficha:</b> no verso da folha de rosto, na parte inferior, em quadro de 12,5 × 7,5 cm. O PDF e o Word já saem nessa posição em uma folha A4; no Word, o texto continua editável. <b>CDD e Cutter</b> são sugestões: a biblioteca do câmpus pode ajustá-los antes do depósito.</div>
+</aside>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===== CONFIGURAÇÃO =====
+   IA_ENDPOINT: endereço do seu proxy de IA (ex.: Cloudflare Worker, veja worker.js e o README).
+   Deixe vazio para usar os botões "Abrir no Claude / ChatGPT" (sem custo, sem chave). */
+const IA_ENDPOINT='';
+const CUTTER_CSV='cutter.csv';
+
+const LV={
+ TI:{lab:'Técnico Integrado ao Ensino Médio',pre:'Técnico Integrado em',tipos:['tcc','rel']},
+ EJA:{lab:'Técnico Integrado – EJA',pre:'Técnico Integrado em',suf:' – Educação de Jovens e Adultos',tipos:['tcc','rel']},
+ TS:{lab:'Técnico Subsequente',pre:'Técnico Subsequente em',tipos:['tcc','rel']},
+ QP:{lab:'Qualificação Profissional',pre:'Qualificação Profissional em',tipos:['tcc','rel']},
+ T:{lab:'Graduação – Tecnologia',pre:'Tecnologia em',tipos:['tcc','mon','rel']},
+ L:{lab:'Graduação – Licenciatura',pre:'Licenciatura em',tipos:['tcc','mon']},
+ B:{lab:'Graduação – Bacharelado',pre:'Bacharelado em',tipos:['tcc','mon']},
+ E:{lab:'Especialização (lato sensu)',pre:'Especialização em',tipos:['tcc','mon']},
+ MP:{lab:'Mestrado Profissional',pre:'Mestrado Profissional em',tipos:['dis']},
+ MA:{lab:'Mestrado Acadêmico',pre:'Mestrado em',tipos:['dis']},
+ DP:{lab:'Doutorado Profissional',pre:'Doutorado Profissional em',tipos:['tes']}
+};
+const TIPOS={tcc:'Trabalho de Conclusão de Curso',mon:'Monografia',rel:'Relatório de Estágio',dis:'Dissertação',tes:'Tese'};
+const CITY={'Águas Lindas':'Águas Lindas de Goiás','Cidade de Goiás':'Goiás','Goiânia Oeste':'Goiânia','Valparaíso':'Valparaíso de Goiás','Alto Paraíso':'Alto Paraíso de Goiás'};
+
+// Fonte: Guia de Cursos do IFG (cursos.ifg.edu.br) e editais EaD/UAB do IFG (selecao.ifg.edu.br)
+const RAW=`B|Anápolis|Ciência da Computação;Engenharia Civil da Mobilidade
+B|Aparecida de Goiânia|Engenharia Civil
+B|Cidade de Goiás|Agronomia;Cinema e Audiovisual
+B|Formosa|Engenharia Civil
+B|Goiânia|Engenharia Ambiental e Sanitária;Engenharia Cartográfica e de Agrimensura;Engenharia Civil;Engenharia de Controle e Automação;Engenharia de Transportes;Engenharia Elétrica;Engenharia Mecânica;Química;Sistemas de Informação;Turismo
+B|Inhumas|Ciência e Tecnologia de Alimentos;Engenharia de Software
+B|Itumbiara|Engenharia de Controle e Automação;Engenharia Elétrica
+B|Jataí|Engenharia Civil;Engenharia Elétrica
+B|Luziânia|Sistemas de Informação
+B|Senador Canedo|Engenharia de Produção
+B|Uruaçu|Engenharia Civil
+B|Valparaíso|Engenharia Elétrica
+L|Águas Lindas|Ciências Biológicas
+L|Anápolis|Ciências Sociais;Química
+L|Aparecida de Goiânia|Dança;Pedagogia Bilíngue
+L|Cidade de Goiás|Artes Visuais
+L|Formosa|Ciências Biológicas;Ciências Sociais
+L|Goiânia|Física;História;Letras – Língua Portuguesa;Matemática;Música
+L|Goiânia Oeste|Pedagogia
+L|Inhumas|Química
+L|Itumbiara|Química
+L|Jataí|Física
+L|Luziânia|Química
+L|Uruaçu|Química
+L|Valparaíso|Matemática
+T|Anápolis|Logística
+T|Formosa|Análise e Desenvolvimento de Sistemas
+T|Jataí|Análise e Desenvolvimento de Sistemas
+T|Uruaçu|Análise e Desenvolvimento de Sistemas
+TI|Águas Lindas|Análises Clínicas;Meio Ambiente;Vigilância em Saúde
+TI|Anápolis|Comércio Exterior;Edificações;Química
+TI|Aparecida de Goiânia|Alimentos;Edificações;Química
+TI|Cidade de Goiás|Agroecologia;Produção de Áudio e Vídeo
+TI|Formosa|Biotecnologia;Saneamento
+TI|Goiânia|Controle Ambiental;Edificações;Eletrônica;Eletrotécnica;Instrumento Musical;Mineração;Telecomunicações
+TI|Goiânia Oeste|Análises Clínicas;Nutrição e Dietética;Vigilância em Saúde
+TI|Inhumas|Agroindústria;Informática para Internet;Química
+TI|Itumbiara|Eletrotécnica;Química
+TI|Jataí|Edificações;Eletrotécnica;Manutenção e Suporte em Informática
+TI|Luziânia|Edificações;Informática para Internet;Química
+TI|Senador Canedo|Automação Industrial;Mecânica
+TI|Uruaçu|Edificações;Informática;Química
+TI|Valparaíso|Automação Industrial;Mecânica
+EJA|Águas Lindas|Enfermagem
+EJA|Anápolis|Secretaria Escolar;Transporte de Cargas
+EJA|Aparecida de Goiânia|Alimentos;Modelagem do Vestuário
+EJA|Formosa|Edificações;Manutenção e Suporte em Informática
+EJA|Goiânia|Desenvolvimento de Sistemas;Gastronomia;Transporte Rodoviário
+EJA|Goiânia Oeste|Enfermagem
+EJA|Inhumas|Panificação
+EJA|Itumbiara|Agroindústria
+EJA|Jataí|Administração;Secretariado
+EJA|Luziânia|Manutenção e Suporte em Informática
+EJA|Senador Canedo|Refrigeração e Climatização
+EJA|Uruaçu|Comércio
+EJA|Valparaíso|Eletrotécnica
+TS|Goiânia|Agrimensura;Eletrotécnica;Mecânica;Mineração
+TS|Itumbiara|Eletrotécnica
+TS|Jataí|Agrimensura;Eletrotécnica
+TS|Uruaçu|Segurança do Trabalho
+QP|Cidade de Goiás|Serigrafia Integrado à Educação de Jovens e Adultos
+E|Anápolis|Inteligência Artificial Aplicada
+E|Formosa|Educação para Cidadania;Tecnologia e Educação no Cerrado
+E|Goiânia|Gestão dos Serviços de Hospitalidade;Inteligência Artificial Aplicada;Matemática;Políticas e Gestão da Educação Profissional e Tecnológica;Telecomunicações: Prédios Inteligentes
+E|Inhumas|Docência na Educação Básica e Profissional
+E|Itumbiara|Ensino de Ciências e Matemática;Fontes Renováveis de Energia
+E|Jataí|Informática na Educação
+E|Luziânia|Docência em Educação e Tecnologia
+E|Senador Canedo|Docência na Educação Profissional, Técnica e Tecnológica
+E|Uruaçu|Educação, Direitos e Cidadania;Ensino de Ciências e Matemática
+MP|Anápolis|Educação Profissional e Tecnológica
+MP|Aparecida de Goiânia|Artes
+MP|Goiânia|Tecnologia, Gestão e Sustentabilidade
+MP|Jataí|Educação para Ciências e Matemática
+MA|Goiânia|Educação
+DP|Jataí|Educação para Ciências e Matemática`;
+// EaD: curso|nível|UAB (1 = parceria UAB conforme edital)
+const EAD=`T|Biocombustíveis|1
+T|Gestão Comercial|1
+T|Produção Cultural|1
+T|Educação e Processos de Trabalho: Infraestrutura Escolar|1
+L|Formação Pedagógica para Graduados não Licenciados|1
+E|Docência para a Educação Profissional e Tecnológica|0
+E|Educação Física Escolar|1
+E|Educação, Meio Ambiente e Sustentabilidade|1
+E|Educação Especial na Perspectiva Inclusiva|1
+E|Tecnologias Educacionais e Educação a Distância|1
+E|Tecnologia de Bebidas|1
+E|Moda e Figurino|0
+E|MBA em Logística e Comércio Exterior com Ênfase em Gestão Estratégica|1`;
+const POLOS=['Águas Lindas','Alexânia','Alto Paraíso','Anápolis','Aparecida de Goiânia','Catalão','Cavalcante','Cidade de Goiás','Formosa','Goiânia','Goiânia Oeste','Inhumas','Itumbiara','Jaraguá','Jataí','Luziânia','Mineiros','Niquelândia','Planaltina','Posse','Senador Canedo','Uruaçu','Valparaíso','Outro polo'];
+
+const PRES=[];RAW.split('\n').forEach(l=>{const[lv,c,cs]=l.split('|');cs.split(';').forEach(n=>PRES.push({lv,c,n}))});
+const DIST=EAD.split('\n').map(l=>{const[lv,n,u]=l.split('|');return{lv,n,uab:u==='1'}});
+
+const LISTS=['figuras','tabelas','quadros','gráficos','siglas','abreviaturas','símbolos','mapas','algoritmos'];
+const TIT={E:['Esp.','Esp.'],M:['Me.','Ma.'],D:['Dr.','Dra.']};
+
+const S={au:[{n:'',s:''}],kw:[],ori:{n:'',s:'',g:'F',t:'D'},co:{n:'',s:'',g:'M',t:'M'}};
+
+const opt=(v,t,sel)=>`<option value="${esc(v)}"${sel?' selected':''}>${esc(t)}</option>`;
+$('lists').innerHTML=LISTS.map(l=>`<label><input type="checkbox" value="${l}"> ${l}</label>`).join('');
+
+function personHTML(k,p,i,title){return `<div class="au" data-k="${k}" data-i="${i}">${title?`<span class="hint">${title}</span>`:''}<div class="row">
+<label >Nome <b class="ast">*</b><small>tudo menos o último sobrenome</small><input data-f="n" value="${esc(p.n)}" placeholder="${k==='au'?'Ex.: Maria Aparecida da':'Ex.: Ana Paula'}"></label>
+<label >Último sobrenome <b class="ast">*</b><small>ex.: Silva; Silva Filho</small><input data-f="s" value="${esc(p.s)}" placeholder="${k==='au'?'Ex.: Silva':'Ex.: Rodrigues'}"></label></div>
+${k==='au'?(i>0?`<button type="button" class="lnk" data-rm="${i}">Remover este autor</button>`:''):`<div class="row">
+<label>Gênero<select data-f="g">${opt('F','Feminino',p.g==='F')+opt('M','Masculino',p.g==='M')}</select></label>
+<label>Titulação<select data-f="t">${opt('E','Especialista',p.t==='E')+opt('M','Mestre',p.t==='M')+opt('D','Doutor',p.t==='D')}</select></label></div>`}</div>`}
+function drawPeople(){
+  $('authors').innerHTML=S.au.map((p,i)=>personHTML('au',p,i,S.au.length>1?`Autor ${i+1}`:'')).join('');
+  $('ori').innerHTML=personHTML('ori',S.ori,0,'');
+  $('co').innerHTML=personHTML('co',S.co,0,'');
+  $('addAu').hidden=S.au.length>=3;
+}
+function drawChips(){$('chips').innerHTML=S.kw.map((k,i)=>`<span class="chip">${esc(k)}<button type="button" aria-label="Remover ${esc(k)}" data-kw="${i}">×</button></span>`).join('')||'<span class="hint">Nenhuma palavra-chave adicionada.</span>'}
+
+const mod=()=>document.querySelector('[name=mod]:checked').value;
+function fillLevels(){
+  const lvs=mod()==='P'?Object.keys(LV).filter(k=>PRES.some(c=>c.lv===k)):[...new Set(DIST.map(c=>c.lv))];
+  const cur=$('lv').value;$('lv').innerHTML=opt('','Selecione o nível…',!cur)+lvs.map(k=>opt(k,LV[k].lab,k===cur)).join('');fillLoc();
+}
+function fillLoc(){
+  const lv=$('lv').value,cur=$('loc').value;
+  const locs=mod()==='P'?[...new Set(PRES.filter(c=>c.lv===lv).map(c=>c.c))]:POLOS;
+  $('locLab').firstChild.textContent=mod()==='P'?'Câmpus ':'Polo ';
+  $('loc').innerHTML=opt('',lv?(mod()==='P'?'Selecione o câmpus…':'Selecione o polo…'):'Escolha o nível primeiro',!locs.includes(cur))+locs.map(l=>opt(l,(mod()==='P'?'Câmpus ':'Polo ')+l,l===cur)).join('');fillCur();
+}
+function fillCur(){
+  const lv=$('lv').value,loc=$('loc').value,cur=$('cur').value;
+  const cs=mod()==='P'?PRES.filter(c=>c.lv===lv&&c.c===loc).map(c=>c.n):DIST.filter(c=>c.lv===lv).map(c=>c.n);
+  const ok=lv&&(loc||mod()==='D');
+  $('cur').innerHTML=opt('',ok?'Selecione o curso…':'Escolha nível e câmpus/polo primeiro',!cs.includes(cur)&&cur!=='__out')+(ok?cs.map(n=>opt(n,n,n===cur)).join('')+opt('__out','Outro curso (não listado)',cur==='__out'):'');
+  const t=$('tipo').value;$('tipo').innerHTML=(LV[lv]?LV[lv].tipos:['tcc','mon','rel','dis','tes']).map(k=>opt(k,TIPOS[k],k===t)).join('');
+  if(loc&&loc!=='Outro polo')$('cid').value=CITY[loc]||loc;else if(!$('cid').dataset.touched)$('cid').value='';
+  onCur();
+}
+function onCur(){
+  const v=$('cur').value;$('outLab').hidden=v!=='__out';
+  const d=DIST.find(c=>c.n===v);$('uabBox').hidden=mod()!=='D';if(d)$('uab').checked=d.uab;
+  $('concRow').hidden=!['MP','MA','DP'].includes($('lv').value);
+  render();
+}
+const courseName=()=>$('cur').value==='__out'?$('out').value.trim():$('cur').value;
+
+/* ---------- montagem da ficha ---------- */
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const dot=s=>/[.!?]$/.test(s)?s:s+'.';
+function readPerson(k){const el=document.querySelector(`[data-k="${k}"]`);const o={};el.querySelectorAll('[data-f]').forEach(i=>o[i.dataset.f]=i.value.trim());return o}
+function build(){
+  const au=S.au.filter(a=>a.n||a.s),ano=$('ano').value.trim(),lv=$('lv').value,L=LV[lv]||{pre:'Curso de'};
+  const P=[];
+  const main=au[0]?`${au[0].s||'Sobrenome'}, ${au[0].n||'Nome'}`:'Sobrenome, Nome';
+  P.push({k:'h1',t:dot(main)});
+  let td=$('tit').value.trim()||'Título do trabalho';
+  const sub=$('sub').value.trim();if(sub)td+=' : '+sub;
+  if($('gmd').value)td+=' '+$('gmd').value;
+  const resp=au.map(a=>`${a.n} ${a.s}`.trim()).join(', ');
+  if(resp)td+=' / '+resp;
+  td+=` – ${$('cid').value.trim()||'Cidade'}, ${ano||'Ano'}.`;
+  P.push({k:'h2',t:td});
+  const rom=$('rom').value.trim().toLowerCase(),fol=$('fol').value.trim()||'n';
+  P.push({k:'h2',t:dot((rom?rom+', ':'')+fol+' f.'+($('il').value?' : '+$('il').value:''))});
+  P.push({k:'gap'});
+  const pref=(p,role)=>{const f=p.g==='F';return `${f?role+'a':role}: ${f?'Profa.':'Prof.'} ${TIT[p.t||'M'][f?1:0]} ${p.n} ${p.s}.`};
+  const o=S.ori,co=$('hasCo').checked?S.co:null;
+  if(o.n||o.s)P.push({k:'h2',t:pref(o,'Orientador')});
+  if(co&&(co.n||co.s))P.push({k:'h2',t:pref(co,'Coorientador')});
+  const cn=courseName()||'Nome do curso';
+  const curso=!courseName()||!LV[lv]?'Nível e nome do curso':cn.startsWith('MBA')?cn:`${L.pre} ${cn}${L.suf||''}`;
+  const tipo=TIPOS[$('tipo').value]||TIPOS.tcc;
+  let inst='Instituto Federal de Educação, Ciência e Tecnologia de Goiás';
+  const loc=$('loc').value;
+  if(mod()==='P')inst+=`, Câmpus ${loc||'…'}`;
+  else{if($('uab').checked)inst+=', Universidade Aberta do Brasil';inst+=loc==='Outro polo'?`, Polo ${$('cid').value.trim()||'…'}`:`, Polo ${loc||'…'}`}
+  P.push({k:'h2',t:`${tipo} (${curso}) – ${inst}, ${ano||'Ano'}.`});
+  const conc=$('conc').value.trim();if(!$('concRow').hidden&&conc)P.push({k:'h2',t:dot('Área de concentração: '+conc)});
+  if($('nBib').checked){const bf=$('bibF').value.trim();P.push({k:'h2',t:bf?`Bibliografia: f. ${bf}.`:'Inclui bibliografia.'})}
+  const inc=[$('nApe').checked&&'apêndices',$('nAne').checked&&'anexos',$('nGlo').checked&&'glossário'].filter(Boolean);
+  if(inc.length)P.push({k:'h2',t:`Inclui ${andJoin(inc)}.`});
+  const ls=[...$('lists').querySelectorAll('input:checked')].map(i=>i.value);
+  if(ls.length)P.push({k:'h2',t:`Inclui lista de ${andJoin(ls)}.`});
+  P.push({k:'gap'});
+  const tr=S.kw.map((k,i)=>`${i+1}. ${dot(cap(k))}`);
+  const ae=[];au.slice(1).forEach(a=>ae.push(`${a.s}, ${a.n}.`));
+  if(o.n||o.s)ae.push(`${o.s}, ${o.n}, orient.`);
+  if(co&&(co.n||co.s))ae.push(`${co.s}, ${co.n}, coorient.`);
+  ae.push('Título.');
+  const R=['I','II','III','IV','V','VI'];
+  P.push({k:'h2',t:[...tr,...ae.map((x,i)=>`${R[i]}. ${x}`)].join(' ')});
+  return{P,cut:$('cut').value.trim(),cdu:$('cdu').value.trim()};
+}
+const andJoin=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a.at(-1);
+
+/* ---------- Cutter-Sanborn ---------- */
+let CK=null,CV=null;
+const normA=t=>{t=String(t).normalize('NFD').replace(/ß/g,'ss').replace(/[æÆ]/g,'ae').replace(/[œŒ]/g,'oe').replace(/[^A-Za-z]/g,'');return t?t[0].toUpperCase()+t.slice(1).toLowerCase():''};
+const SUFX=['Filho','Junior','Jr','Neto','Sobrinho','Segundo','Terceiro'];
+const ART=['o','a','os','as','um','uma','uns','umas','the','an','el','la','los','las','le','les'];
+function cutter(sur,fore,title){
+  if(!CK)return null;
+  const w=String(sur).trim().split(/\s+/).filter(Boolean);
+  while(w.length>1&&SUFX.includes(normA(w.at(-1))))w.pop();
+  let s=normA(w.at(-1)||'');if(!s)return null;
+  if(/^Mc/.test(s))s='Mac'+s.slice(2);
+  const f=normA(fore),name=s+(f?', '+f:'');
+  let lo=0,hi=CK.length;while(lo<hi){const m=(lo+hi)>>1;if(CK[m]<=name)lo=m+1;else hi=m}
+  const i=name.length===1?Math.min(lo,CK.length-1):Math.max(lo-1,0);
+  const tw=String(title).trim().split(/\s+/).filter(Boolean);
+  while(tw.length>1&&ART.includes(tw[0].toLowerCase()))tw.shift();
+  const mark=tw.length?normA(tw[0]).charAt(0).toLowerCase():'';
+  return{code:s[0]+CV[i]+mark,key:CK[i],num:CV[i]};
+}
+async function loadCutter(){
+  try{
+    const r=await fetch(CUTTER_CSV);if(!r.ok)throw 0;
+    const rows=(await r.text()).trim().split(/\r?\n/).map(l=>{const k=l.lastIndexOf(',');return[l.slice(0,k).replace(/^"|"$/g,''),l.slice(k+1).trim()]});
+    CK=rows.map(x=>x[0]);CV=rows.map(x=>x[1]);render();
+  }catch(e){$('cutInfo').textContent='Não foi possível carregar a tabela Cutter (cutter.csv). Digite o código manualmente.';$('cutAuto').checked=false}
+}
+
+/* ---------- CDD por IA ---------- */
+function iaPrompt(){
+  const lv=LV[$('lv').value];
+  return `Você é bibliotecário(a) catalogador(a) de uma biblioteca acadêmica brasileira.
+Atribua o número da Classificação Decimal de Dewey (CDD, 23ª edição) ao trabalho acadêmico abaixo, conforme o ASSUNTO PRINCIPAL (não apenas o curso).
+Use notação com até 3 casas decimais após o ponto, quando houver base para isso. Se o assunto cruzar áreas, priorize o enfoque principal.
+
+Título: ${$('tit').value.trim()}${$('sub').value.trim()?' : '+$('sub').value.trim():''}
+Palavras-chave: ${S.kw.join('; ')||'(não informadas)'}
+Curso: ${lv?lv.pre+' ':''}${courseName()}
+Resumo: ${$('res').value.trim().slice(0,4000)||'(não informado)'}
+
+Responda SOMENTE com JSON neste formato:
+{"cdd":"624.1","classe":"descrição da classe em português","justificativa":"uma ou duas frases","alternativas":[{"cdd":"...","classe":"..."},{"cdd":"...","classe":"..."}]}`;
+}
+let iaCtl=null;
+function showIA(d){
+  const box=$('iaRes');box.innerHTML='';
+  if(!d||!d.cdd){box.textContent='A IA não devolveu um número válido. Tente novamente ou informe a CDD manualmente.';return}
+  const big=document.createElement('div');big.className='big';big.textContent='CDD '+String(d.cdd);
+  const cl=document.createElement('div');cl.innerHTML='<b></b>';cl.firstChild.textContent=String(d.classe||'');
+  const j=document.createElement('div');j.className='hint';j.textContent=String(d.justificativa||'');
+  const use=document.createElement('button');use.type='button';use.className='pri';use.textContent='Usar '+String(d.cdd);use.onclick=()=>setCDD(d.cdd);
+  box.append(big,cl,j,use);
+  if(Array.isArray(d.alternativas)&&d.alternativas.length){
+    const h=document.createElement('span');h.className='hint';h.textContent='Alternativas:';
+    const a=document.createElement('div');a.className='alt';
+    d.alternativas.slice(0,4).forEach(x=>{if(!x||!x.cdd)return;const b=document.createElement('button');b.type='button';b.textContent=`${x.cdd} — ${x.classe||''}`;b.onclick=()=>setCDD(x.cdd);a.append(b)});
+    box.append(h,a);
+  }
+  const n=document.createElement('span');n.className='hint';n.textContent='Sugestão gerada por IA: confira com a biblioteca do câmpus.';box.append(n);
+}
+function setCDD(v){$('cdu').value=String(v).replace(/[^0-9.\-:/]/g,'');render();const c=$('card');c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),600)}
+function showFallback(msg){
+  const box=$('iaRes'),p=iaPrompt();box.innerHTML='';
+  const t=document.createElement('span');t.className='hint';t.textContent=msg||'Sem IA conectada nesta página. Abra a pergunta pronta em uma IA e cole o número no campo CDD:';
+  const f=document.createElement('div');f.className='fall';
+  const mk=(lab,href)=>{const a=document.createElement('a');a.className='btn';a.href=href;a.target='_blank';a.rel='noopener';a.textContent=lab;return a};
+  f.append(mk('Abrir no Claude','https://claude.ai/new?q='+encodeURIComponent(p)),mk('Abrir no ChatGPT','https://chatgpt.com/?q='+encodeURIComponent(p)));
+  const cp=document.createElement('button');cp.type='button';cp.textContent='Copiar pergunta';
+  cp.onclick=async()=>{try{await navigator.clipboard.writeText(p);cp.textContent='Pergunta copiada'}catch(e){cp.textContent='Não foi possível copiar'}};
+  f.append(cp);box.append(t,f);
+}
+const parseJ=t=>{try{return JSON.parse(t)}catch(e){const m=String(t).match(/\{[\s\S]*\}/);return m?JSON.parse(m[0]):null}};
+async function askIA(){
+  if(!$('tit').value.trim()){$('iaRes').textContent='Preencha ao menos o título (e, de preferência, resumo e palavras-chave).';return}
+  const btn=$('iaBtn');btn.disabled=true;$('iaRes').textContent='Analisando o assunto…';
+  try{
+    const sample=window.claude&&window.claude.use?await window.claude.use('sample'):null;
+    if(sample){
+      iaCtl=new AbortController();$('iaStop').hidden=false;
+      const d=await sample.json(iaPrompt(),{signal:iaCtl.signal});showIA(d);return;
+    }
+    if(IA_ENDPOINT){
+      const lv=LV[$('lv').value];
+      const r=await fetch(IA_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({titulo:$('tit').value.trim(),subtitulo:$('sub').value.trim(),resumo:$('res').value.trim().slice(0,4000),palavras:S.kw,curso:(lv?lv.pre+' ':'')+courseName()})});
+      if(!r.ok)throw{code:'http'};const j=await r.json();showIA(typeof j.text==='string'?parseJ(j.text):j);return;
+    }
+    showFallback();
+  }catch(e){
+    if(e&&e.code==='cancelled'){$('iaRes').textContent='Consulta interrompida.';return}
+    showFallback(e&&e.code==='not_granted'?'Uso da IA não autorizado. Você pode abrir a pergunta pronta em uma IA:':'A IA não respondeu agora. Você pode abrir a pergunta pronta em uma IA:');
+  }finally{btn.disabled=false;$('iaStop').hidden=true;iaCtl=null}
+}
+
+function render(){
+  if($('cutAuto').checked){const a=S.au[0]||{},c=cutter(a.s||'',a.n||'',$('tit').value);
+    if(c){$('cut').value=c.code;$('cutInfo').textContent=`Entrada na tabela: “${c.key}” = ${c.num} · inicial do sobrenome + número + 1ª letra do título (sem artigo).`}
+    else if(CK){$('cut').value='';$('cutInfo').textContent='Preencha o sobrenome do autor para calcular.'}}
+  else if(CK)$('cutInfo').textContent='Cutter digitado manualmente.';
+  const {P,cut,cdu}=build();
+  $('card').innerHTML=(cut?`<span class="cut">${esc(cut)}</span>`:'')+P.map(p=>p.k==='gap'?'<div class="gap"></div>':`<p class="${p.k}">${esc(p.t)}</p>`).join('')+`<span class="cdu">CDD ${esc(cdu||'—')}</span>`;
+  try{localStorage.setItem('fichaIFG2',JSON.stringify(snapshot()))}catch(e){}
+}
+function plain(){const {P,cut,cdu}=build();return (cut?cut+'\n':'')+P.map(p=>p.k==='gap'?'':(p.k==='h1'?'':'    ')+p.t).join('\n')+`\n\n${' '.repeat(40)}CDD ${cdu}`}
+
+/* ---------- PDF ---------- */
+function wrap(doc,t,w1,w2){const out=[];let line='',w=w1;for(const word of t.split(' ')){const tst=line?line+' '+word:word;if(doc.getTextWidth(tst)>w&&line){out.push(line);line=word;w=w2}else line=tst}if(line)out.push(line);return out}
+async function pdf(){
+  const msg=$('msg');msg.className='msg';
+  if(!window.jspdf){msg.className='msg err';msg.textContent='O gerador de PDF não carregou. Use “Copiar texto” e cole no seu documento.';return}
+  const {P,cut,cdu}=build(),{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});
+  const CW=125,X=(210-CW)/2,IX=X+16,IND=4,RW=X+CW-5;let fs=10,lines,H;
+  for(;fs>=8;fs-=.5){doc.setFont('helvetica','normal');doc.setFontSize(fs);const lh=fs*.43;lines=[];let y=0;
+    for(const p of P){if(p.k==='gap'){y+=lh*.8;continue}
+      const f=p.k==='h1'?0:IND,r=p.k==='h1'?IND:0;
+      wrap(doc,p.t,RW-(IX+f),RW-(IX+r)).forEach((l,i)=>{lines.push({x:IX+(i?r:f),y,l});y+=lh})}
+    H=y+16;if(H<=75)break}
+  H=Math.max(75,H);const Y=297-25-H;
+  doc.setFontSize(9);doc.text('Dados Internacionais de Catalogação na Publicação (CIP)',105,Y-3,{align:'center'});
+  doc.setLineWidth(.3);doc.rect(X,Y,CW,H);
+  doc.setFontSize(fs);const top=Y+7;
+  lines.forEach(o=>doc.text(o.l,o.x,top+o.y));
+  if(cut){doc.setFont('helvetica','bold');doc.text(cut,X+3,top)}
+  doc.setFont('helvetica','bold');doc.text('CDD '+(cdu||''),RW,Y+H-5,{align:'right'});
+  doc.setFont('helvetica','normal');doc.setFontSize(8);
+  doc.text('Ficha catalográfica elaborada automaticamente com os dados fornecidos pelo(a) autor(a).',105,Y+H+4,{align:'center'});
+  await saveBlob(doc.output('blob'),'pdf');
+}
+
+/* ---------- salvar arquivo (Claude ou navegador comum) ---------- */
+async function saveBlob(blob,ext){
+  const msg=$('msg'),name=`ficha-catalografica-${(S.au[0]?.s||'ficha').normalize('NFD').replace(/[^\w]/g,'').toLowerCase()}.${ext}`;
+  try{
+    const dl=await (window.claude?.use?window.claude.use('downloads'):null);
+    if(!dl)throw{code:'unavailable'};
+    await dl.save({filename:name,data:blob});msg.textContent=(ext==='pdf'?'PDF':'Arquivo Word')+' salvo.';
+  }catch(e){
+    if(e&&e.code==='declined'){msg.textContent='Download cancelado.';return}
+    try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg.textContent='Download iniciado. Se não começou, use “Copiar texto”.'}
+    catch(_){msg.className='msg err';msg.textContent='Não foi possível baixar aqui. Use “Copiar texto”.'}
+  }
+}
+
+/* ---------- Word (.docx) ---------- */
+const xe=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const run=(t,o={})=>`<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>${o.b?'<w:b/>':''}<w:sz w:val="${o.sz||20}"/><w:szCs w:val="${o.sz||20}"/></w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r>`;
+const para=(inner,pPr='')=>`<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>${pPr}</w:pPr>${inner}</w:p>`;
+async function docx(){
+  const msg=$('msg');msg.className='msg';
+  if(!window.JSZip){msg.className='msg err';msg.textContent='O gerador de Word não carregou. Use “Copiar texto” e cole no seu documento.';return}
+  const {P,cut,cdu}=build(),IND=227;
+  const body=P.map(p=>p.k==='gap'?para(''):para(run(p.t),p.k==='h1'?`<w:ind w:left="${IND}" w:hanging="${IND}"/>`:`<w:ind w:left="0" w:firstLine="${IND}"/>`)).join('')
+    +para('')+para(run('CDD '+(cdu||''),{b:1}),'<w:jc w:val="right"/>');
+  const ln='w:val="single" w:sz="6" w:space="0" w:color="000000"';
+  const bord=`<w:tcBorders><w:top ${ln}/><w:bottom ${ln}/>XX</w:tcBorders>`;
+  const cell=(w,inner,extra='')=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${extra}</w:tcPr>${inner}</w:tc>`;
+  const C1=1077,C2=6010;
+  const row1=`<w:tr>${cell(C1+C2,para(run('Dados Internacionais de Catalogação na Publicação (CIP)',{sz:18}),'<w:jc w:val="center"/>'),'<w:gridSpan w:val="2"/><w:tcMar><w:bottom w:w="57" w:type="dxa"/></w:tcMar>')}</w:tr>`;
+  const mar='<w:tcMar><w:top w:w="227" w:type="dxa"/><w:bottom w:w="170" w:type="dxa"/></w:tcMar>';
+  const row2=`<w:tr><w:trPr><w:trHeight w:val="4252" w:hRule="atLeast"/><w:cantSplit/></w:trPr>${cell(C1,para(cut?run(cut,{b:1}):''),bord.replace('XX',`<w:left ${ln}/>`)+mar)}${cell(C2,body,bord.replace('XX',`<w:right ${ln}/>`)+mar.replace('</w:tcMar>','<w:right w:w="227" w:type="dxa"/></w:tcMar>'))}</w:tr>`;
+  const row3=`<w:tr>${cell(C1+C2,para(run('Ficha catalográfica elaborada automaticamente com os dados fornecidos pelo(a) autor(a).',{sz:16}),'<w:jc w:val="center"/>'),'<w:gridSpan w:val="2"/><w:tcMar><w:top w:w="57" w:type="dxa"/></w:tcMar>')}</w:tr>`;
+  const table=`<w:tbl><w:tblPr><w:tblpPr w:leftFromText="0" w:rightFromText="0" w:topFromText="0" w:bottomFromText="0" w:horzAnchor="margin" w:tblpXSpec="center" w:vertAnchor="margin" w:tblpYSpec="bottom"/><w:tblW w:w="${C1+C2}" w:type="dxa"/><w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="113" w:type="dxa"/><w:right w:w="57" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${C1}"/><w:gridCol w:w="${C2}"/></w:tblGrid>${row1}${row2}${row3}</w:tbl>`;
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+${table}${para('')}
+<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1701" w:right="1134" w:bottom="1134" w:left="1701" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr>
+</w:body></w:document>`;
+  const z=new JSZip();
+  z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+  z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  z.file('word/document.xml',doc);
+  const blob=await z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',compression:'DEFLATE'});
+  await saveBlob(blob,'docx');
+}
+
+/* ---------- estado ---------- */
+function snapshot(){const o={au:S.au,kw:S.kw,ori:S.ori,co:S.co,mod:mod(),lists:[...$('lists').querySelectorAll('input:checked')].map(i=>i.value)};
+  ['tit','sub','res','ano','rom','fol','il','gmd','lv','loc','cur','out','uab','tipo','cid','conc','hasCo','nBib','nApe','nAne','nGlo','bibF','cdu','cutAuto','cut'].forEach(id=>{const e=$(id);o[id]=e.type==='checkbox'?e.checked:e.value});return o}
+function restore(o){
+  Object.assign(S,{au:o.au,kw:o.kw,ori:o.ori,co:o.co});
+  document.querySelector(`[name=mod][value="${o.mod}"]`).checked=true;drawPeople();drawChips();
+  $('lv').innerHTML='';fillLevels();
+  for(const id of ['lv','loc','cur']){$(id).value=o[id];if(id==='lv')fillLoc();if(id==='loc')fillCur()}
+  ['tit','sub','res','ano','rom','fol','il','gmd','out','uab','tipo','cid','conc','hasCo','nBib','nApe','nAne','nGlo','bibF','cdu','cutAuto','cut'].forEach(id=>{const e=$(id);if(o[id]===undefined)return;e.type==='checkbox'?e.checked=o[id]:e.value=o[id]});
+  $('lists').querySelectorAll('input').forEach(i=>i.checked=o.lists.includes(i.value));
+  $('co').hidden=!$('hasCo').checked;onCurKeep();
+}
+function onCurKeep(){$('outLab').hidden=$('cur').value!=='__out';$('uabBox').hidden=mod()!=='D';$('concRow').hidden=!['MP','MA','DP'].includes($('lv').value);render()}
+
+/* ---------- eventos ---------- */
+const f=$('f');
+f.addEventListener('input',e=>{
+  const p=e.target.closest('[data-k]');
+  if(p&&e.target.dataset.f){const k=p.dataset.k,v=e.target.value;if(k==='au')S.au[+p.dataset.i][e.target.dataset.f]=v.trim();else S[k][e.target.dataset.f]=v.trim()}
+  if(e.target.id==='cid')e.target.dataset.touched=1;
+  if(e.target.id==='cut')$('cutAuto').checked=false;
+  if(e.target.id==='out'){onCur();return}
+  if(!['lv','loc','cur','kw'].includes(e.target.id)&&e.target.name!=='mod')render();
+});
+f.addEventListener('change',e=>{
+  const id=e.target.id;
+  if(e.target.name==='mod'){$('lv').value='';fillLevels()}
+  else if(id==='lv')fillLoc();else if(id==='loc')fillCur();else if(id==='cur')onCur();
+  else if(id==='cutAuto'){render()}
+  else if(id==='hasCo'){$('co').hidden=!e.target.checked;render()}
+  else if(e.target.closest('[data-k]'))render();
+});
+f.addEventListener('submit',e=>e.preventDefault());
+f.addEventListener('click',e=>{
+  const rm=e.target.dataset.rm,kw=e.target.dataset.kw;
+  if(rm!==undefined){S.au.splice(+rm,1);drawPeople();render()}
+  if(kw!==undefined){S.kw.splice(+kw,1);drawChips();render()}
+});
+$('addAu').onclick=()=>{if(S.au.length<3){S.au.push({n:'',s:''});drawPeople();render()}};
+function addKw(){const v=$('kw').value.trim().replace(/\.$/,'');if(!v)return;if(S.kw.length>=5){$('msg').className='msg err';$('msg').textContent='Máximo de 5 palavras-chave.';return}S.kw.push(cap(v));$('kw').value='';drawChips();render()}
+$('kwAdd').onclick=addKw;$('kw').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addKw()}});
+$('iaBtn').onclick=askIA;$('iaStop').onclick=()=>iaCtl?.abort();
+$('pdf').onclick=()=>{if(!validate())return;pdf()};
+$('docx').onclick=()=>{if(!validate())return;docx()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(plain());$('msg').className='msg';$('msg').textContent='Texto copiado.'}catch(e){$('msg').className='msg err';$('msg').textContent='O navegador bloqueou a cópia; selecione o texto da ficha e copie manualmente.'}};
+$('clear').onclick=()=>{
+  Object.assign(S,{au:[{n:'',s:''}],kw:[],ori:{n:'',s:'',g:'F',t:'M'},co:{n:'',s:'',g:'M',t:'M'}});
+  ['tit','sub','res','ano','rom','fol','out','conc','bibF','cut','cdu'].forEach(id=>$(id).value='');$('cutAuto').checked=true;$('iaRes').innerHTML='';$('lv').value='';$('cid').value='';delete $('cid').dataset.touched;fillLevels();
+  ['nApe','nAne','nGlo','hasCo'].forEach(id=>$(id).checked=false);$('co').hidden=true;
+  $('lists').querySelectorAll('input').forEach(i=>i.checked=false);drawPeople();drawChips();render();$('msg').textContent='Formulário limpo.';
+};
+function validate(){
+  const miss=[];if(!S.au[0].n||!S.au[0].s)miss.push('autor');if(!$('tit').value.trim())miss.push('título');
+  if(!/^\d{4}$/.test($('ano').value.trim()))miss.push('ano (4 dígitos)');if(!$('fol').value.trim())miss.push('nº de folhas');
+  if(!S.kw.length)miss.push('ao menos 1 palavra-chave');if(!$('cdu').value.trim())miss.push('CDD (use “Sugerir CDD com IA”)');if(!courseName())miss.push('curso');
+  if($('rom').value.trim()&&!/^[ivxlcdm]+$/i.test($('rom').value.trim()))miss.push('folhas pré-textuais em romanos');
+  const m=$('msg');if(miss.length){m.className='msg err';m.textContent='Falta preencher: '+miss.join(', ')+'.';return false}return true;
+}
+
+/* ---------- início ---------- */
+let saved=null;try{saved=JSON.parse(localStorage.getItem('fichaIFG2')||'null')}catch(e){}
+drawPeople();drawChips();
+if(saved&&saved.au){try{restore(saved)}catch(e){saved=null}}
+if(!saved){fillLevels()}
+loadCutter();
+}
+</script>
+</body>
+</html>
